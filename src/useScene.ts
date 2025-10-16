@@ -1,13 +1,15 @@
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef } from "react";
 
-const useScene = (canvas: RefObject<HTMLCanvasElement | null>, createScene: SceneDependency) => {
+const useScene = (createScene: SceneDependency) => {
+  const sceneRef = useRef<HTMLCanvasElement>(null);
+
   useEffect(() => {
-    const scene = canvas.current;
-    if (!scene) {
+    const canvas = sceneRef.current;
+    if (!canvas) {
       return;
     }
 
-    const contextRenderer = createScene.mount(scene);
+    const contextRenderer = createScene.mount(canvas);
     let animationFrameId = 0;
 
     const render = (timestamp: DOMHighResTimeStamp) => {
@@ -21,9 +23,9 @@ const useScene = (canvas: RefObject<HTMLCanvasElement | null>, createScene: Scen
       contextRenderer.unmount();
       cancelAnimationFrame(animationFrameId);
     };
-  }, [canvas, createScene]);
+  }, [createScene]);
 
-
+  return sceneRef;
 }
 
 interface ContextRenderer {

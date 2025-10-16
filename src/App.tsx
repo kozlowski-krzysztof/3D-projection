@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import "./App.css";
 import { useScene, Create2DScene } from "./useScene";
 
@@ -10,12 +9,11 @@ function App() {
     ctx.fillRect(100, 100, 100, 100);
   };
 
-  const sceneRef = useRef<HTMLCanvasElement>(null);
-  const scene = useScene(sceneRef, new Create2DScene(draw));
+  const scene = useScene(new Create2DScene(draw));
 
   return (
     <>
-      <canvas ref={sceneRef} id="scene" width={window.outerWidth} height={window.outerHeight}></canvas>
+      <canvas ref={scene} id="scene" width={window.outerWidth} height={window.outerHeight}></canvas>
     </>
   );
 }
