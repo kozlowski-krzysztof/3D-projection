@@ -1,35 +1,23 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useRef } from "react";
+import "./App.css";
+import { useScene, Create2DScene } from "./useScene";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const draw = (ctx: CanvasRenderingContext2D, timestamp: DOMHighResTimeStamp) => {
+    console.log(timestamp);
+    console.log(performance.now());
+    ctx.fillStyle = "black";
+    ctx.fillRect(100, 100, 100, 100);
+  };
+
+  const sceneRef = useRef<HTMLCanvasElement>(null);
+  const scene = useScene(sceneRef, new Create2DScene(draw));
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <canvas ref={sceneRef} id="scene" width={window.outerWidth} height={window.outerHeight}></canvas>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
