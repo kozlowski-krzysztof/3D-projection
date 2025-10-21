@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const useScene = (createScene: SceneDependency) => {
+const useScene = (createScene: SceneDependency, callback: (canvas: HTMLCanvasElement) => void) => {
   const sceneRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -9,6 +9,7 @@ const useScene = (createScene: SceneDependency) => {
       return;
     }
 
+    callback(canvas);
     const contextRenderer = createScene.mount(canvas);
     let animationFrameId = 0;
 
@@ -17,13 +18,14 @@ const useScene = (createScene: SceneDependency) => {
       animationFrameId = requestAnimationFrame(render);
     };
 
+    // first initial render call
     animationFrameId = requestAnimationFrame(render);
 
     return () => {
       contextRenderer.unmount();
       cancelAnimationFrame(animationFrameId);
     };
-  }, [createScene]);
+  }, [createScene, callback]);
 
   return sceneRef;
 }
